@@ -41,7 +41,7 @@
            (digimon-path 'stone path))))
 
 (define geo-vector
-  (lambda [g [max-width 424] [max-height 0]]
+  (lambda [g [max-width 380] [max-height 0]]
     (geo-dsfit g max-width max-height)))
 
 (define tamer-c++

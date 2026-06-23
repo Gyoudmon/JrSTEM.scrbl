@@ -77,7 +77,7 @@
   
   [#:tree (move-down 0.8 '-===)
    [=> (move-left 1.618)
-       (stamp mefigure 'cb -0.1i)
+       (stick mefigure 'cb -0.1i)
        [#:tree (move-down 1 't:Create)
         [=> (move-left-down 0.6 1.0)
             (move-left 0.6 '#:/doc/bullseye.hpp#.t)
@@ -106,7 +106,7 @@
 
    ; student's lane
    [=> (move-right 1.618)
-       (stamp hefigure 'cb -0.1i)
+       (stick hefigure 'cb -0.1i)
 
        [#:tree (move-down 1 's:Modify)
         [=> (move-right-down 0.6 1.0)

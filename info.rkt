@@ -18,6 +18,7 @@
   '(["Architecture.scrbl" xelatex]
     ["TheBigBang.scrbl" xelatex]
     ["Shell.scrbl" xelatex]
+    ["Biology.scrbl" xelatex]
     ["RandomThoughts.scrbl" xelatex]
     
     ["village/profile/Portfolio.scrbl" xelatex]
