@@ -6,6 +6,8 @@
 
 (require digimon/tamer)
 (require geofun/resize)
+(require geofun/digitama/dc/raster)
+(require psd/bitmap)
 
 (require scribble/manual)
 
@@ -39,6 +41,13 @@
   (lambda [path #:scale [scale 1.0]]
     (image #:scale (real->double-flonum scale)
            (digimon-path 'stone path))))
+
+(define psd-image
+  (lambda [path #:scale [scale 1.0]]
+    (define path.psd (digimon-path 'literacy path))
+
+    (elem #:style (make-style #false (list path.psd))
+          (geo-scale (geo-bitmap (read-psd-bitmap path.psd)) scale))))
 
 (define geo-vector
   (lambda [g [max-width 380] [max-height 0]]
