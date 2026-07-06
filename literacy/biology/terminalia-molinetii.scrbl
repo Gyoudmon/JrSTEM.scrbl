@@ -47,7 +47,7 @@ Gemini 和 ChatGPT 都会说“这是真实树木的概率不高”，
 大家更习惯叫它“尖刺黑橄榄”或“矮黑橄榄”，
 只不过，叫橄榄的植物挺多的，而亲缘关系并不近。
 
-@tamer-figure!['angiosperm "被子植物支序简图"]{@(psd-image "biology/terminalia-molinetii/angiosperm.psd" #:scale 0.25)}
+@tamer-figure!['angiosperm "被子植物支序简图"]{@(psd-image "biology/terminalia-molinetii/angiosperm.psd" #:scale 0.5)}
 
 @fig-ref{angiosperm}中给尖刺榄仁的配图最早出现在互联网的时间是 2008 年，
 这就进一步佐证了自然界确实存在不自然的东西。
@@ -505,7 +505,7 @@ Gemini 和 ChatGPT 都会说“这是真实树木的概率不高”，
 于是，二歧分枝演化成了二歧叶脉，
 绝大多数真叶植物又进一步把它升级成了网状叶脉。
 
-@tamer-figure!['megaphyll "二歧分枝真叶植物支序简图"]{@(psd-image "biology/terminalia-molinetii/megaphyll.psd" #:scale 0.25)}
+@tamer-figure!['megaphyll "二歧分枝真叶植物支序简图"]{@(psd-image "biology/terminalia-molinetii/megaphyll.psd" #:scale 0.5)}
 
 @fig-ref{megaphyll}罗列了真叶植物中依然保留有明显二歧分枝特点的典型植物。
 其中，银杏和铁线蕨忠实地保留了祖先特征，
