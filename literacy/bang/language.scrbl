@@ -82,8 +82,8 @@
 
  (geo-path #:stroke (desc-stroke #:width 2.0 #:color 'RoyalBlue)
            #:tip-placement 'inside
-           #:source-tip default-aggregation-tip
-           #:target-tip default-arrow-tip
+           #:source-tip the-aggregation.mrk
+           #:target-tip the-arrow.mrk
            (list 100.0 200.0 '[175+75i 125+25i 100+50i]
                  100-64i '[121-72i 142-64i] 142))]
 

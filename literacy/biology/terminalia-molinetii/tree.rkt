@@ -31,7 +31,7 @@
 
 (define make-call-node : Geo-Track-Anchor->Sticker
   (lambda [anchor pos Width Height]
-    (define-values (text tag) (dia-anchor-extract anchor))
+    (define-values (text tag) (geo-anchor-extract anchor))
 
     (geo-cc-superimpose (geo-circle 16 #:stroke major-node-pen #:fill 'Azure)
                         (geo-markup #:color black
@@ -41,7 +41,7 @@
 
 (define make-species-node : Geo-Track-Anchor->Sticker
   (lambda [anchor pos Width Height]
-    (define-values (text tag) (dia-anchor-extract anchor))
+    (define-values (text tag) (geo-anchor-extract anchor))
     (define-values (w h) (values 100 32))
 
     (case tag

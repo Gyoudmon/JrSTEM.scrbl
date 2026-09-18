@@ -80,14 +80,14 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 (define mini-icon (geo-inset (bacteriophage-logo 128.0 #:sheath-length 0.0)))
 (define splash:STEM (geo-interdisciplinary-screen))
-(define spearator (geo-separator))
+(define separator (geo-separator))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 (module+ main
   mini-icon
 
   splash:STEM
-  spearator
+  separator
 
   #;(for/list : (Listof Geo) ([op (in-list geo-pin-operators)])
     (geo-rt-superimpose (geo-interdisciplinary-screen op)
