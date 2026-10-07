@@ -20,6 +20,10 @@
     ["Shell.scrbl" xelatex]
     ["Biology.scrbl" xelatex]
     ["RandomThoughts.scrbl" xelatex]
+
+    ["village/Ag/PatternNotes.scrbl" xelatex]
+    ["village/Ag/CoordinateNotes.scrbl" xelatex]
+    ["village/Ag/PhysicsNotes.scrbl" xelatex]
     
     ["village/profile/Portfolio.scrbl" xelatex]
     ["village/profile/PortfolioCN.scrbl" xelatex]))

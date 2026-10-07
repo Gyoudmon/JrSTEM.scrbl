@@ -1,0 +1,138 @@
+%% employing the CTeX for better localization
+%% `macnew` looks better in `srcreprt`
+\usepackage[heading = true, fontset = macnew]{ctex}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\addtolength{\headwidth}{\marginparwidth}
+
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{3}
+
+%% for wider margin aocs
+\usepackage[
+   a4paper,
+   includemp,
+   top=3.170cm,
+   bottom=2.510cm,
+   left=1.6835cm,
+   right=0.6cm,
+   marginparwidth=36mm,
+   marginparsep=4mm
+]{geometry}
+
+%% reset chapter counters for parts
+\usepackage{chngcntr}
+\counterwithin{chapter}{part}
+\counterwithin{equation}{chapter}
+\counterwithout{equation}{part}
+
+\newcommand{\defaultPage}{\newgeometry{left=32mm, top=32mm, ignoremp}}
+\newcommand{\defaultPageOriginalHeadWidth}{\defaultPage \addtolength{\headwidth}{-\marginparwidth}}
+
+\renewcommand{\preDoc}{\defaultPage}
+\renewcommand{\preMainMatter}{\restoregeometry}
+\renewcommand{\postMainMatter}{\defaultPageOriginalHeadWidth}
+
+%% set chapter format
+\ctexset{
+   chapter/name = {第, 天},
+   chapter/number = \chinese{chapter},
+   section/name = {第, 幕},
+   section/number = \chinese{section},
+   section/format = \Large\bfseries,
+   subsection/name = {第, 场},
+   subsection/number = \chinese{subsection},
+   subsubsection/name = {第, 景},
+   subsubsection/number = \chinese{subsubsection}
+}
+
+%% textbook style
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathmorphing}
+
+\newcommand{\noteProblem}[3]{
+   \begin{tcolorbox}[
+     enhanced, breakable, frame hidden,
+     title={#1 \small{#2}}, fonttitle=\bfseries\sffamily,
+     attach boxed title to top left={ xshift=1.618em, yshift=-2.4mm },
+     boxed title style={ colback=blue!50!white, drop fuzzy shadow },
+     borderline north={0.5pt}{0.5pt}{MidnightBlue!50},
+     coltext=Black, colback=GhostWhite, colframe=WhiteSmoke,
+     sharp corners=north, arc=1em, top=1.5em, bottom=1.2em]
+   #3
+   \end{tcolorbox}}
+
+\newcommand{\noteProblemWithFigure}[6]{
+   \begin{tcolorbox}[
+     enhanced, breakable, frame hidden,
+     sidebyside align=top seam, sidebyside gap=#6ex,
+     sidebyside, righthand ratio=#5,
+     title={#1 \small{#2}}, fonttitle=\bfseries\sffamily,
+     attach boxed title to top left={ xshift=1.618em, yshift=-2.4mm },
+     boxed title style={ colback=blue!50!white, drop fuzzy shadow },
+     borderline north={0.5pt}{0.5pt}{MidnightBlue!50},
+     coltext=Black, colback=GhostWhite, colframe=WhiteSmoke,
+     sharp corners=north, arc=1em, top=1.5em, bottom=1.2em]
+   #3
+   \tcblower
+   #4
+   \end{tcolorbox}}
+
+\newcommand{\noteSolution}[3]{
+  \begin{tcolorbox}[
+    enhanced, breakable, frame hidden,
+    title={#1 \small{#2}}, fonttitle=\bfseries\sffamily,
+    attach boxed title to top left={ xshift=1.618em, yshift=-2.5mm },
+    boxed title style={ colback=ForestGreen!50!white, drop fuzzy shadow },
+    borderline north={0.5pt}{0.5pt}{ForestGreen!50},
+    coltext=Black, colback=GhostWhite, colframe=WhiteSmoke,
+    sharp corners=north, arc=1em, top=1.5em, bottom=1.2em]
+    #3
+  \end{tcolorbox}}
+
+\newcommand{\noteCriticalThinking}[4]{
+   \begin{tcolorbox}[
+     enhanced, breakable, frame hidden,
+     title={\small{#2}}, fonttitle=\bfseries\sffamily,
+     attach boxed title to top left={ xshift=1.618em, yshift=-2.4mm },
+     boxed title style={ colback=Indigo!50!white, drop fuzzy shadow },
+     borderline north={0.5pt}{0.5pt}{MediumPurple!50},
+     coltext=Black, colback=GhostWhite, colframe=WhiteSmoke,
+     sharp corners=north, arc=1em, top=1.5em, bottom=1.2em,
+     overlay={ \node[anchor=north east, inner sep=0pt, xshift=-0.618em, yshift=1.618em] at (frame.north east) {#1}; },
+     % tcblower
+     lowerbox=visible,
+     colbacklower=Honeydew,
+     segmentation style={ draw=Indigo!32, line width=0.4pt, dashed }]
+   #3
+   \tcblower
+   \begin{tcolorbox}[
+     enhanced, frame hidden, boxrule=0.4pt, arc=0.2em,
+     colback=Indigo!6!white, colframe=Indigo!30,
+     left=0.6em, right=0.6em, top=0.4em, bottom=0.4em,
+     drop fuzzy shadow]
+   #4
+   \end{tcolorbox}
+   \end{tcolorbox}}
+
+\newenvironment{noteComplain}
+{  \begin{tcolorbox}
+   [enhanced, breakable, frame hidden,
+            interior style={ draw=GhostWhite, line width=1pt, color=Snow,
+                             decorate, decoration={ random steps, segment length=4mm, amplitude=2mm }}]}
+{  \end{tcolorbox}                                                                 }
+
+\newenvironment{noteBonus}
+{  \begin{tcolorbox}
+   [enhanced, breakable, frame hidden,
+            interior style={ draw=GhostWhite, line width=1pt, color=Honeydew!32,
+                             decorate, decoration={ random steps, segment length=4mm, amplitude=2mm }}]}
+{  \end{tcolorbox}                                                                 }
+
+% for tags
+\newtcbox{\noteTag}[2][]{
+   nobeforeafter, on line,
+   sharp corners=north, size=title, arc=2mm,
+   colframe=#1!85!Black, colback=#1!5!Snow,
+   coltext=#2 }

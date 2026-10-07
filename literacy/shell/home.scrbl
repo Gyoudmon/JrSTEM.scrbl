@@ -115,7 +115,7 @@ AI时代软件行业一顿折腾之后，
 “主人，我已准备就绪，您开始下命令吧”。
 现在，请输入 @exec{ls} 两个字母。
 
-@centered{@geo-dsfit[@spearator 400 0]}
+@centered{@geo-dsfit[@separator 800 0]}
 
 好了没？咦，貌似什么也没发生。
 这就对了，当我们说“给计算机下达命令”时，
@@ -186,7 +186,7 @@ AI时代软件行业一顿折腾之后，
            @smaller[semantics]
            @list[helper])))
 
-@tamer-table!['psfile "本阶段学生需要熟练掌握的文件操作命令"]{
+@tamer-table!['psfile "本阶段学生需要熟练掌握的文件操作命令" #:pad 2.5]{
  @(list           @commandline{@emph{命令}}   @emph{语义}              @emph{助记单词})
  @(make-shell-row 'cd        '("目录路径")    "切换“当前工作目录”的路径"  @tt{@litchar{c}hange @litchar{d}irectory})
  @(make-shell-row 'ls        '("[目录路径]")  "列出目录的内容"           @tt{@litchar{l}i@litchar{s}t directory contents})

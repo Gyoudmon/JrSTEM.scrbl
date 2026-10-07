@@ -75,18 +75,18 @@
     (geo-h?-append* #:gapsize (* em 1.0)
                     (for/list : (Listof Geo) ([idx (in-range 11)])
                       (geo-scale (geo-rotate (geo-symbol #\space symfont 0.25) (* (random) 2pi))
-                                 (+ 0.2 (* (random) 0.50)))))))
+                                 (+ 1.2 (* (random) 0.50)))))))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 (define mini-icon (geo-inset (bacteriophage-logo 128.0 #:sheath-length 0.0)))
-(define splash:STEM (geo-interdisciplinary-screen))
+(define splash-STEM (geo-interdisciplinary-screen))
 (define separator (geo-separator))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 (module+ main
   mini-icon
 
-  splash:STEM
+  splash-STEM
   separator
 
   #;(for/list : (Listof Geo) ([op (in-list geo-pin-operators)])
