@@ -16,18 +16,18 @@
   (lambda [n]
     (number->string (quotient (* n (add1 n)) 2))))
 
-(define geo-arc-arrow : (->* (String Color Real) (Color Real Flonum) Geo)
+(define note-arc-arrow : (->* (String Color Real) (Color Real Flonum) Geo)
   (lambda [delta-label color hunit [lbl-color color] [vunit hunit] [position 0.5]]
     (geo-path #:stroke color
               #:labels (make-geo-path-label delta-label position #:color lbl-color)
               #:target-tip the-arrow.mrk
               (list (list 0.0 (make-rectangular (* 0.5 hunit) (* -0.42 vunit)) hunit)))))
 
-(define geo-number : (-> Index Color Geo)
+(define note-number : (-> Integer Color Geo)
   (lambda [n color]
     (define digit (geo-text n monofont #:color color #:ink? #true))
     
-    (geo-cc-superimpose (geo-rectangle (font-size monofont) (+ (geo-height digit) 1.0) #:stroke #false)
+    (geo-cc-superimpose (geo-rectangle (font-size monofont) (+ (geo-height digit) 2.0) #:stroke #false)
                         digit)))
 
 (define pythagorean-square : (->* (Positive-Byte) (Geo) Geo)
@@ -41,7 +41,7 @@
                   (geo-lt-superimpose (geo-anti-diagonal dsize dsize)
                                       square))])))
 
-(define pythagorean-sequence : (-> (Pairof Index (Listof Index)) Geo)
+(define pythagorean-sequence : (-> (Pairof Integer (Listof Integer)) Geo)
   (lambda [ns]
     (define color (rgb* 'ForestGreen))
     (define extra-color (rgb* 'Crimson))
@@ -49,12 +49,12 @@
     
     (define-values (arrows numbers)
       (for/fold ([arrows : (Listof Geo) null]
-                 [numbers : (Listof Geo) (list (geo-number (car ns) black))]
-                 [prev : Index (car ns)]
+                 [numbers : (Listof Geo) (list (note-number (car ns) black))]
+                 [prev : Integer (car ns)]
                  #:result (values (reverse arrows) (reverse numbers)))
                 ([n (in-list (cdr ns))])
-        (define arrow (geo-arc-arrow (format "+~a" (- n prev)) (if (> n 10) extra-color color) unit))
-        (define number (geo-number n black))
+        (define arrow (note-arc-arrow (format "+~a" (- n prev)) (if (> n 10) extra-color color) unit))
+        (define number (note-number n black))
         
         (values (cons (geo-inset arrow 4.0 0.0) arrows)
                 (cons number numbers)
@@ -76,8 +76,8 @@
                  [unit (in-list units)]
                  [gapsize (in-list gapsizes)]
                  [lbl-color (in-list (cdr lbl-colors))])
-        (define arrow (geo-arc-arrow (format "+~a" (- n prev)) color unit lbl-color vunit 0.618))
-        (define number (geo-number n black))
+        (define arrow (note-arc-arrow (format "+~a" (- n prev)) color unit lbl-color vunit 0.618))
+        (define number (note-number n black))
         
         (values (cons (geo-inset arrow 12.0 0.0 12.0 gapsize) arrows)
                 n)))

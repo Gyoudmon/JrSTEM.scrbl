@@ -218,7 +218,7 @@
 策略依旧是@focus{自顶向下设计、自底向上构建}。
 
 @algo-pseudocode[
- #:side (geo-scale ASCII-Art.dia 0.24)
+ #:side (geo-scale ASCII-Art.dia 0.48)
  #:side-offset '-36pt
  #:tag 'scanline @list{用@tt{C++}描述“扫描线算法”}
  @list[@${pos(n, L) = n - L + 1}]{@(elem @:type{int}@~ @:function{pos}@:operator{(}@:type{int}@~ @:variable{n}@:meta[","]@~ @:type{int}@~ @:variable{L}@:operator[") { "]

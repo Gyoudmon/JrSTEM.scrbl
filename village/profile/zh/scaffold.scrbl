@@ -98,17 +98,17 @@
 @tamer-figure!['outfunc "函数示意图(外部视角)" #:sub-pad (list 0 3.0)]{
  @(para (stone-image "architecture/portfolio/scaffold/sequence-function.png" #:scale 0.36)
         @elem{数列也是函数})
- @(para @(geo-scale (geo-inset timeline.dia (* (geo-height timeline.dia) 0.26) 0.0 0.0 0.0) 0.45)
+ @(para @(geo-scale (geo-inset timeline.dia (* (geo-height timeline.dia) 0.26) 0.0 0.0 0.0) 0.9)
         @elem{时间轴模型：递推构造逆序列表})
  
- @(para (geo-scale read-line.dia 0.4) @elem{真实数据流经连续的函数管道})}
+ @(para (geo-scale read-line.dia 0.8) @elem{真实数据流经连续的函数管道})}
 
 函数的内部视角多呈现为带输入输出端口的透明白盒(@fig-ref{infunc})。
 
 @tamer-figure!['infunc "函数示意图(内部视角)"]{
- @(para (geo-scale apply.dia 0.45) @elem{高阶函数 apply})
- @(para (geo-scale count.dia 0.45) @elem{高阶函数 count})
- @(para (geo-scale pipeline.dia 0.45) @elem{算法严谨性：缺失的一环})}
+ @(para (geo-scale apply.dia 0.9) @elem{高阶函数 apply})
+ @(para (geo-scale count.dia 0.9) @elem{高阶函数 count})
+ @(para (geo-scale pipeline.dia 0.9) @elem{算法严谨性：缺失的一环})}
 
 @handbook-action{内存快照图}
 

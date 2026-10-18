@@ -34,6 +34,7 @@
 
 (define pattern-cover-image
   (plot-integer-line #:range (cons 0 9)
+                     #:style (make-plot-axis-style #:tip (make-plot-axis-tip-style #:positive-margin (&% 6.18) #:negative-margin (&% 0.618)))
                      #:mark-style darkcyan-style
                      #:mark-template (plot-template (&% 220) pi/2 #:desc fib-desc)
                      #:label "n"

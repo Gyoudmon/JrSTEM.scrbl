@@ -10,7 +10,7 @@
  #:documentclass 'scrbook
  #:document-options '(twoside openany (DIV . 12))
  #:subtitle "青少年科技课程体系与教学系统作品集"
- #:figure @geo-scale[@geo-interdisciplinary-screen[] 0.618]
+ #:figure @geo-scale[@geo-interdisciplinary-screen[] 1.618]
  #:hide-version? #false
  #:date #false
  ]{架构师的跨学科课堂}

@@ -6,31 +6,31 @@
 (require geofun/vector)
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-(define geo-chair : (-> Nonnegative-Real Geo)
+(define note-chair : (-> Nonnegative-Real Geo)
   (lambda [r]
     (geo-circle r)))
 
-(define geo-dinning-table : (-> Nonnegative-Real Geo)
+(define note-dinning-table : (-> Nonnegative-Real Geo)
   (lambda [r]
     (geo-rectangle (* r 3.2) (* r 8.0))))
 
-(define geo-table+2chairs : (-> Nonnegative-Real Boolean Geo)
+(define note-table+2chairs : (-> Nonnegative-Real Boolean Geo)
   (lambda [r show-hint?]
-    (define chair (geo-chair r))
-    (define subgroup (geo-vc-append #:gapsize r chair (geo-dinning-table r) chair))
+    (define chair (note-chair r))
+    (define subgroup (geo-vc-append #:gapsize r chair (note-dinning-table r) chair))
 
     (cond [(not show-hint?) subgroup]
           [else (geo-frame #:border (desc-stroke #:dash 'long-dash #:color 'FireBrick)
                            #:padding 4.0
                            subgroup)])))
 
-(define geo-table+chairs : (->* () (Positive-Index Boolean) Geo)
+(define note-table+chairs : (->* () (Positive-Index Boolean) Geo)
   (lambda [[n 1] [show-hint? #false]]
     (define r : Nonnegative-Real 8)
-    (define chair (geo-chair r))
+    (define chair (note-chair r))
 
     (define vertical-chairs (geo-vc-append #:gapsize (* r 2) chair chair))
-    (define table+2chairs (geo-table+2chairs r show-hint?))
+    (define table+2chairs (note-table+2chairs r show-hint?))
 
     (define extra-chairs
       (cond [(not show-hint?) vertical-chairs]
@@ -46,16 +46,16 @@
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 (define 1table+chairs : Geo
-  (geo-table+chairs))
+  (note-table+chairs))
 
 (define 2tables+chairs : Geo
-  (geo-table+chairs 2))
+  (note-table+chairs 2))
 
 (define 3tables+chairs : Geo
-  (geo-table+chairs 3))
+  (note-table+chairs 3))
 
 (define hi-tables+chairs : Geo
-  (geo-table+chairs 4 #true))
+  (note-table+chairs 4 #true))
 
 (define tables+chairs : Geo
   (geo-hc-append #:gapsize 128.0

@@ -33,6 +33,7 @@
 
 @include-section{mathematics/pattern/table-chairs.scrbl}
 @include-section{mathematics/pattern/Pythagorean.scrbl}
+@include-section{mathematics/pattern/SquareSpiral.scrbl}
 
 @texbook-appendix{附录}
 
