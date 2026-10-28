@@ -48,6 +48,7 @@
 (define note-problem-style (make-style "noteProblem" '(multicommand)))
 (define note-problem+figure-style (make-style "noteProblemWithFigure" '(multicommand)))
 (define note-critical-thinking-style (make-style "noteCriticalThinking" '(multicommand)))
+(define note-proof-style (make-style "noteProof" '(multicommand)))
 (define note-solution-style (make-style "noteSolution" '(multicommand)))
 (define note-complain-style (make-style "noteComplain" null))
 (define note-bonus-style (make-style "noteBonus" null))
@@ -88,6 +89,12 @@
      note-solution-index-type
      note-solution-style)))
 
+(define note-proof
+  (lambda paras
+    (make-nested-flow note-proof-style 
+                      (list #;(para problem-logo)
+                            (apply tamer-indent-paragraphs paras)))))
+
 (define note-critical
   (lambda [question answer]
     (make-nested-flow note-critical-thinking-style 
@@ -110,7 +117,24 @@
   (lambda [bcolor fgcolor content]
     (texbook-command "noteTag" #:opt-args (list bcolor) #:args (list fgcolor) content)))
 
+(define note-choice-tag
+  (lambda [color content]
+    (texbook-command "noteChoiceTag" #:args (list color) content)))
+
+(define (tag:pass body) (note-choice-tag 'Green (emph body)))
+(define (tag:fail body) (note-choice-tag 'Red (emph body)))
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 (define tag:grade (note-tag 'Chocolate 'Black (emph "小学高年级")))
 (define tag:junior (note-tag 'Chocolate 'Black (emph "初中")))
 (define tag:senior (note-tag 'Chocolate 'Black (emph "高中")))
+
+(define tag:Aok (tag:pass (emph "A 选择正确")))
+(define tag:Bok (tag:pass (emph "B 选择正确")))
+(define tag:Cok (tag:pass (emph "C 选择正确")))
+(define tag:Dok (tag:pass (emph "D 选择正确")))
+
+(define tag:Abad (tag:fail (emph "A 选择错误")))
+(define tag:Bbad (tag:fail (emph "B 选择错误")))
+(define tag:Cbad (tag:fail (emph "C 选择错误")))
+(define tag:Dbad (tag:fail (emph "D 选择错误")))

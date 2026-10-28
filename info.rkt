@@ -22,6 +22,7 @@
     ["RandomThoughts.scrbl" xelatex]
 
     ["village/Ag/PatternNotes.scrbl" xelatex]
+    ["village/Ag/FunGraphNotes.scrbl" xelatex]
     ["village/Ag/CoordinateNotes.scrbl" xelatex]
     ["village/Ag/PhysicsNotes.scrbl" xelatex]
     

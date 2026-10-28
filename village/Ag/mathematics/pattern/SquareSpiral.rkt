@@ -16,9 +16,15 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 (define cell-size : Nonnegative-Flonum 32.0)
 
+(define mtx-layer-style : Mtx-Entry-Theme-Adjuster
+  (lambda [style id dat indices]
+    (remake-expr-slot-style #:fill-paint 'GhostWhite
+                            style)))
+
 (define mtx-half-open-entry-style : Mtx-Entry-Theme-Adjuster
   (lambda [style id dat indices]
     (remake-expr-slot-style #:stroke-color transparent
+                            #:fill-paint 'GhostWhite
                             style)))
 
 (define mtx-hl-diagonal-style : Mtx-Entry-Theme-Adjuster
@@ -27,6 +33,7 @@
     (define c (mtx-idx-col indices))
     
     (remake-expr-slot-style #:stroke-color transparent
+                            #:fill-paint 'GhostWhite
                             #:font-paint (and (= r c) 'RoyalBlue)
                             style)))
 
@@ -36,6 +43,7 @@
     (define c (mtx-idx-col indices))
     
     (remake-expr-slot-style #:stroke-color transparent
+                            #:fill-paint 'GhostWhite
                             #:font-paint (and (or (= r 0) (= c 0))
                                               (exact-integer? (sqrt (assert dat index?)))
                                               (cond [(= r c) black]
@@ -110,8 +118,12 @@
                             (define box-size : Nonnegative-Flonum (* (max 0.0 (exact->inexact (add1 i))) cell-size))
                             (geo-open-rectangle box-size box-size #:open-sides '(l t)))))))
 
-(define #:forall (N) note-snake-matrix : (->* (Integer (-> Integer N)) ((Option Mtx-Entry-Theme-Adjuster) #:size Nonnegative-Flonum) Geo)
-  (lambda [n seq [λstyle mtx-hl-diagonal-style] #:size [cell-size cell-size]]
+(define #:forall (N) note-snake-matrix : (->* (Integer (-> Integer N))
+                                              (#:size Nonnegative-Flonum
+                                               #:open-sides (Listof Geo-Side-Choice)
+                                               #:show-header? Boolean
+                                               (Option Mtx-Entry-Theme-Adjuster)) Geo)
+  (lambda [n seq [λstyle mtx-hl-diagonal-style] #:size [cell-size cell-size] #:open-sides [open-sides '(l t)] #:show-header? [show-header? #true]]
     (define r : Nonnegative-Flonum 3.0)
     (define shaft-length : Nonnegative-Flonum (* cell-size 0.16))
     
@@ -121,13 +133,13 @@
     (define larrow : Geo (geo-cc-superimpose (geo-arrow r shaft-length pi    #:stroke #false #:fill 'ForestGreen) (geo-blank cell-size)))
 
     (geo-rb-superimpose
-     ((inst $matrix N) #:row-desc (λ [[r : Index]] (format "行 ~a" r))
-                       #:col-desc (λ [[c : Index]] (format "列 ~a" c))
+     ((inst $matrix N) #:row-desc (and show-header? (λ [[r : Index]] (format "行 ~a" r)))
+                       #:col-desc (and show-header? (λ [[c : Index]] (format "列 ~a" c)))
                        #:λstyle λstyle
                        (make-snake-matrix n seq) cell-size)
      (geo-lt-superimpose* (for/list : (Listof Geo) ([i (in-range 1 n)])
                             (define box-size : Nonnegative-Flonum (* (max 0.0 (exact->inexact (add1 i))) cell-size))
-                            (define box (geo-open-rectangle box-size box-size #:open-sides '(l t)))
+                            (define box (geo-open-rectangle box-size box-size #:open-sides open-sides))
                             
                             (cond [(even? i)
                                    (geo-rc-superimpose (geo-cb-superimpose box (geo-hc-append* (make-list i rarrow)))
@@ -136,7 +148,7 @@
                                    (geo-cb-superimpose (geo-rc-superimpose box (geo-vc-append* (make-list i darrow)))
                                                        (geo-hc-append* (make-list i larrow)))]
                                   [else (geo-lt-superimpose (geo-cb-superimpose (geo-rc-superimpose box darrow) larrow)
-                                                            (geo-open-rectangle cell-size cell-size #:open-sides '(l t)))]))))))
+                                                            (geo-open-rectangle cell-size cell-size #:open-sides open-sides))]))))))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 (define matrix-sequence : (-> (Pairof Integer (Listof Integer)) Geo)
@@ -206,9 +218,11 @@
   idx-matrix
   constrution
 
-  (geo-hb-append #:gapsize -10.0
-                 (geo-shear ((inst note-snake-matrix Integer) 8 values mtx-hl-square-style #:size 36.0) 0.0 1.0)
-                 (geo-shear ((inst note-snake-matrix Integer) 8 odd-seq mtx-half-open-entry-style #:size 36.0) 0.0 1.0))
+  (let ([shx (cos 5pi/6)]
+        [shy (sin pi/6)])
+    (geo-vc-append #:gapsize -600.0
+                   (geo-shear ((inst note-snake-matrix Integer) 8 odd-seq mtx-layer-style #:open-sides null #:show-header? #false) shx shy)
+                   (geo-shear ((inst note-snake-matrix Integer) 8  values mtx-layer-style #:open-sides null #:show-header? #false) shx shy)))
   
   (note-original-snake-matrix 8 odd-seq)
   (note-snake-matrix-diagonal 11 odd-seq)

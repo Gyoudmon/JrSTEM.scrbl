@@ -2,12 +2,10 @@
 %% `macnew` looks better in `srcreprt`
 \usepackage[heading = true, fontset = macnew]{ctex}
 
-\usepackage{fancyhdr}
-\pagestyle{fancy}
-\addtolength{\headwidth}{\marginparwidth}
+\usepackage{amsthm}
 
-\setcounter{tocdepth}{2}
-\setcounter{secnumdepth}{3}
+\renewcommand{\proofname}{\textbf{证明}}
+\renewcommand{\qedsymbol}{$\blacksquare$}
 
 %% for wider margin aocs
 \usepackage[
@@ -20,6 +18,11 @@
    marginparwidth=36mm,
    marginparsep=4mm
 ]{geometry}
+
+%% order matters
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\addtolength{\headwidth}{\marginparwidth}
 
 %% reset chapter counters for parts
 \usepackage{chngcntr}
@@ -116,19 +119,31 @@
    \end{tcolorbox}
    \end{tcolorbox}}
 
+\newcommand{\noteProof}[1]{
+   \begin{tcolorbox}[
+     enhanced, breakable, frame hidden,
+     borderline west={3pt}{0pt}{Teal!8},
+     coltext=Black, colback=DeepSkyBlue!2, colframe=WhiteSmoke,
+     sharp corners, top=1.5em, bottom=1.2em,
+     before skip=10pt, after skip=10pt]
+   \begin{proof}
+   #1
+   \end{proof}
+   \end{tcolorbox}}
+
 \newenvironment{noteComplain}
 {  \begin{tcolorbox}
    [enhanced, breakable, frame hidden,
             interior style={ draw=GhostWhite, line width=1pt, color=Snow,
                              decorate, decoration={ random steps, segment length=4mm, amplitude=2mm }}]}
-{  \end{tcolorbox}                                                                 }
+{  \end{tcolorbox}                                                                                     }
 
 \newenvironment{noteBonus}
 {  \begin{tcolorbox}
    [enhanced, breakable, frame hidden,
             interior style={ draw=GhostWhite, line width=1pt, color=Honeydew!32,
                              decorate, decoration={ random steps, segment length=4mm, amplitude=2mm }}]}
-{  \end{tcolorbox}                                                                 }
+{  \end{tcolorbox}                                                                                     }
 
 % for tags
 \newtcbox{\noteTag}[2][]{
@@ -136,3 +151,9 @@
    sharp corners=north, size=title, arc=2mm,
    colframe=#1!85!Black, colback=#1!5!Snow,
    coltext=#2 }
+
+\newtcbox{\noteChoiceTag}[1]{
+   nobeforeafter, on line,
+   rounded corners=all, size=title, arc=2mm,
+   colframe=#1!85!Black, colback=#1!5!white,
+   coltext=#1 }

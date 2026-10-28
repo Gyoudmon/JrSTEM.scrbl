@@ -7,6 +7,7 @@
 
 @;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 @handbook-title[
+ #:documentclass 'amsbook
  #:document-options '(openany oneside)
  #:subtitle "架构师的跨学科课堂·学神札记"
  #:figure @(geo-scale pattern-cover-image 1.5)
