@@ -23,7 +23,7 @@
               #:methods (list "数形结合" "代数运算" "等价降次" "平方配凑法") 2
               #:grades (cons 9 12)
               #:timestamp "2026-10-28"
-              #:save-as "ImplicitFunction@2x.png"]
+              #:save-as "4LeafClover@2x.png"]
 
 @note-problem{
  【多选】已知曲线@${\Omega: x^2 + y^2 = |x| + |y| \quad (x^2 + y^2 \neq 0)}，
@@ -69,9 +69,9 @@
  @item{@${F(|x|, |y|) = 0} 等效于按任意顺序依次做上述对称变换。}]
 
 @tamer-figure!['reflection @elem{曲线的对称变换}]{
- @para{@(geo-scale circle.plot 0.8) @elem{@${x^2 + y^2 = x + y}}}
- @para{@(geo-scale y-symmetry.plot 0.8) @elem{@${|x|^2 + y^2 = |x| + y}}}
- @para{@(geo-scale x-symmetry.plot 0.8) @elem{@${x^2 + |y|^2 = x + |y|}}}}
+ @para{@(geo-scale circle.plot 0.8) @elem{@${F(x, y) = 0}}}
+ @para{@(geo-scale abs-x.plot 0.8) @elem{@${F(|x|, y) = 0}}}
+ @para{@(geo-scale abs-y.plot 0.8) @elem{@${F(x, |y|) = 0}}}}
 
 由于@${\Omega}的两个变量都套上了绝对值，@margin-note*{
  @tag:Aok
@@ -114,26 +114,28 @@
  }目测即可断定@${|AP|}就是最短距离，此时@${a = b = -1}。
 因此，@${|a + b + 3|}的最小值是@${1}，而非@${\sqrt{2}}。
 
-注意，点@${(x, y)}到直线@${Ax + By + C = 0}完整的距离公式是@${
- d = \frac{|Ax + By + C|}{\sqrt{A^2 + B^2}}
+注意，点@${(x_0, y_0)}到直线@${Ax + By + C = 0}距离是@${
+ d = \frac{|Ax_0 + By_0 + C|}{\sqrt{A^2 + B^2}}
  }，选项C的表达式 @${|a + b + 3|} 表示的并非距离本身。
 
-@handbook-scenario{动点-双定点距离最值问题}
+@handbook-scenario{精心构造的数学之美}
 
-曲线上动点到两个定点的距离问题也是解析几何的研究重点。
-D选项直接计算最大值难度较大，
-但是先思考再动笔可以巧妙地证明结论正确，
-准备好了没？
+D 选项一看就让人头大，如果真实的考试要求你计算最大值，直接弃权吧。
+从结果反推出的攻略图(@fig-ref{lin2dots})看，
+虽然@${A'}点的坐标人畜无害，
+但绝对不是可以简单预设的特殊点。
+而作为选择题，它的证明过程极具美感。
+准备好了吗？
 
-@tamer-figure!['lin2dots @elem{动点-双定点距离最值问题攻略图}]{@lin2dots.plot}
+@tamer-figure!['lin2dots @elem{选项D攻略图}]{@lin2dots.plot}
 
 首先，依旧还是利用对称性把第二象限的距离关系转移到第一象限(@fig-ref{lin2dots})。
 选项D等价于：@emph{点@${A(a, b)}在曲线@${\Omega}的第一象限，已知@${O(0, 0)}、@${B(2, 0)}，
- 求证 @${\sqrt{5}|AO| - |AB| \leq 2}}。
+ 求证：@${\sqrt{5}|AO| - |AB| \leq 2}}。
 
 @margin-note*{@tag:Dok}
 @note-proof{
- 在第一象限，已知曲线@${\Omega: \quad x^2 + y^2 = x + y}，则@$${
+ 在第一象限，已知曲线@${\Omega: x^2 + y^2 = x + y}，则@$${
   |AO| & = \sqrt{a^2 + b^2} \\
   |AB| & = \sqrt{(a - 2)^2 + b^2}
  }
@@ -162,11 +164,12 @@ D选项直接计算最大值难度较大，
   \iff & (a - 2b)^2 \geq 0
 }}
 
-证毕。由上述完全平方式可知，当@${a = 2b}时存在最大值。
+证毕。由上述完全平方式可知，当@${a = 2b}时存在最大值，
 由此可以进一步计算出@${A}点坐标是@${\left(\frac{6}{5}, \frac{3}{5}\right)}。
+你可以试试直接在第二象限证明原不等式。
 
 本次证明的精髓在于@focus{利用曲线方程关于@${y = x}的对称性游刃有余地升次和降次}。
-表面看是在费劲地处理不等式，实际上是在听曲线讲它自己的对称故事。
+表面看是在费劲地处理不等式，实际上是在听@emph{出题人}讲曲线的对称故事。
 愿你能从中感受到几何与代数的统一美。
 
 @handbook-reference[]

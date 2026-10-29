@@ -3,10 +3,9 @@
 (provide (all-defined-out))
 
 (require geofun/vector)
-(require plotfun/cartesian)
+(require geofun/markup)
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-(define mathfont : Font (desc-font #:family 'math #:size 'large))
+(require plotfun/cartesian)
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 (define (circle [θ : Real]) : (Option Real)
@@ -25,6 +24,11 @@
   (+ (abs (cos θ))
      (abs (sin θ))))
 
+(define (clover [n : Real]) : (-> Real (Option Real))
+  (lambda [[θ : Real]]
+    (+ (sqrt (abs (sin (* n θ))))
+       (sqrt (abs (cos (* n θ)))))))
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 (define xyrange (cons -1.5 +1.5))
 (define tick-engine (plot-fixed-ticks '(-3 -2 -1 0 1 2 3)))
@@ -35,26 +39,35 @@
                   #:x-grid-style grid-style
                   #:width 300.0
                   #:frame white
-                  (polar circle #:label #false)
+                  (polar #:label (<span> null "x" (<sup> "2") " + y" (<sup> "2") " = x + y")
+                         #:label-placement 'right
+                         #:label-position 0.16
+                         circle)
                   (points (list +1/2+1/2i) #:color black)))
 
-(define y-symmetry.plot
+(define abs-x.plot
   (plot-cartesian #:x-range xyrange #:y-range xyrange
                   #:x-grid-style grid-style
                   #:width 300.0
                   #:frame white
                   (polar circle #:width 1.0 #:color grey #:dash 'dot #:label #false)
-                  (polar y-ring -pi/4 (+ pi pi/4) #:label #false)
+                  (polar #:label (<span> null "|x|" (<sup> "2") " + y" (<sup> "2") " = |x| + y")
+                         #:label-placement 'right
+                         #:label-position 0.64
+                         y-ring -pi/4 (+ pi pi/4))
                   (points (list +1/2+1/2i) #:color black)
                   (points (list -1/2+1/2i) #:color 'DimGrey)))
 
-(define x-symmetry.plot
+(define abs-y.plot
   (plot-cartesian #:x-range xyrange #:y-range xyrange
                   #:x-grid-style grid-style
                   #:width 300.0
                   #:frame white
                   (polar circle #:width 1.0 #:color grey #:dash 'dot #:label #false)
-                  (polar x-ring (- 3pi/4) (+ 3pi/4) #:label #false)
+                  (polar #:label (<span> null "x" (<sup> "2") " + |y|" (<sup> "2") " = x + |y|")
+                         #:label-placement 'right
+                         #:label-position 0.86
+                         x-ring (- 3pi/4) (+ 3pi/4))
                   (points (list +1/2+1/2i) #:color black)
                   (points (list +1/2-1/2i) #:color 'DimGrey)))
 
@@ -63,11 +76,13 @@
                   #:x-grid-style #false
                   #:frame white
                   (polar circle #:width 1.0 #:color grey #:dash 'short-dash #:label #false)
-                  (polar omega #:label (geo-text " Ω") #:label-position 0.9)
+                  (polar #:label (<span> null "Ω: x" (<sup> "2") " + y" (<sup> "2") " = |x| + |y|")
+                         #:label-position 0.825
+                         omega)
                   (lines (list 1 +i) #:width 1.0 #:color black #:dash 'short-dash #:marker the-bullet.mrk)
                   (sticker (geo-text "Θ") +1/2+1/2i #:color black #:offset -8-8i)
-                  (sticker (geo-text "M" mathfont) +1 #:color black #:offset +12i)
-                  (sticker (geo-text "N" mathfont) +i #:color black #:offset +12)
+                  (sticker (geo-text "M" plot-preset-marker-font) +1 #:color black #:offset +12i)
+                  (sticker (geo-text "N" plot-preset-marker-font) +i #:color black #:offset +12)
                   (points (list +1/2+1/2i) #:color black)))
 
 (define distance.plot
@@ -75,32 +90,42 @@
                   #:x-ticks tick-engine
                   #:x-grid-style grid-style
                   #:frame white
-                  (polar omega #:label (geo-text " Ω") #:label-position 0.9)
-                  (f:kx+b -1 -3 #:label (geo-text " l" mathfont) #:label-position 0.05 #:label-placement 'right)
+                  (polar omega #:label "Ω" #:label-position 0.9)
+                  (f:kx+b -1 -3 #:label "l" #:label-position 0.05 #:label-placement 'right)
                   (f:kx+b 1 0 -3.25 1.25 #:color grey #:dash 'long-dash #:label #false)
                   (points (list 1+i -1-i -1.5-1.5i) #:color black)
-                  (sticker (geo-text "A" mathfont) -1.0-1.0i #:color black #:offset -12)
-                  (sticker (geo-text "A'" mathfont) 1.0+1.0i #:color black #:offset +12)
-                  (sticker (geo-text "P" mathfont) -1.5-1.5i #:color black #:offset -12)))
+                  (sticker (geo-text "A" plot-preset-marker-font) -1.0-1.0i #:color black #:offset -12)
+                  (sticker (geo-text "A'" plot-preset-marker-font) 1.0+1.0i #:color black #:offset +12)
+                  (sticker (geo-text "P" plot-preset-marker-font) -1.5-1.5i #:color black #:offset -12)))
 
 (define lin2dots.plot
   (plot-cartesian #:x-range (cons -2.0 2.0) #:y-range (cons 0.0 1.5)
                   #:x-grid-style grid-style
                   #:frame white
                   (polar omega 0 pi #:label #false)
-                  (f:kx+b 1 0 #:label (geo-text " y = x" mathfont) #:color grey #:dash 'long-dash #:label-position 0.9)
-                  (f:kx+b 1/2 0 #:label (geo-text " y = 0.5x" mathfont) #:color grey #:dash 'long-dash #:label-position 0.9)
-                  (points (list -2 -6/5+3/5i) #:color grey)
+                  (f:kx+b +1 0 #:color grey #:dash 'long-dash #:label-position 0.9)
+                  (f:kx+b -1 2 #:color grey #:dash 'long-dash #:label-position 0.02 #:label-placement 'right)
+                  (points (list -2 1/2+1/2i -6/5+3/5i 1+i) #:color grey)
                   (points (list 2) #:color black)
                   (lines (list 0 6/5+3/5i 2) #:marker the-bullet.mrk)
                   (lines (list -6/5+3/5i 6/5+3/5i) #:color grey #:dash 'long-dash #:width 1.0)
-                  (sticker (geo-text "A'" mathfont) -6/5+3/5i #:color 'DimGrey  #:offset -12.0)
-                  (sticker (geo-text "B'" mathfont) -2.0 #:color 'DimGrey #:offset +12i)
-                  (sticker (geo-text "A" mathfont)  +6/5+3/5i #:color black #:offset +12.0)
-                  (sticker (geo-text "B" mathfont)  +2.0 #:color black #:offset +12i)))
+                  (sticker (geo-text "Θ") +1/2+1/2i #:color 'DimGrey #:offset -12)
+                  (sticker (geo-text "A'(-1.2, 0.6)" plot-preset-marker-font) -6/5+3/5i 'rc #:color 'DimGrey  #:offset -8.0)
+                  (sticker (geo-text "B'" plot-preset-marker-font) -2.0 #:color 'DimGrey #:offset +12i)
+                  (sticker (geo-text "A(1.2, 0.6)" plot-preset-marker-font) +6/5+3/5i 'lc #:color black #:offset +8.0)
+                  (sticker (geo-text "B" plot-preset-marker-font)  +2.0 #:color black #:offset +12i)))
+
+(define lemniscate.plot
+  (plot-cartesian #:x-range (cons -2 2) #:y-range (cons -2 2)
+                  #:x-grid-style grid-style
+                  ;#:x-ticks (plot-fixed-ticks '(-1 0 1))
+                  #:frame white
+                  (polar (clover 2) #:label #false)))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 (module+ main
   (newline)
-  (geo-hc-append circle.plot y-symmetry.plot x-symmetry.plot)
-  (geo-hb-append omega.plot distance.plot lin2dots.plot))
+  (geo-hc-append circle.plot abs-x.plot abs-y.plot)
+  (geo-hb-append omega.plot distance.plot)
+  lin2dots.plot
+  lemniscate.plot)

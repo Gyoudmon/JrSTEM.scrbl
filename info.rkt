@@ -25,6 +25,7 @@
     ["village/Ag/FunGraphNotes.scrbl" xelatex]
     ["village/Ag/CoordinateNotes.scrbl" xelatex]
     ["village/Ag/PhysicsNotes.scrbl" xelatex]
+    ["village/Ag/OutReachKit.scrbl" xelatex]
     
     ["village/profile/Portfolio.scrbl" xelatex]
     ["village/profile/PortfolioCN.scrbl" xelatex]))
