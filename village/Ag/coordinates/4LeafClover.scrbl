@@ -1,9 +1,9 @@
 #lang scribble/report
 
-@require{../../choices.rkt}
-@require{4LeafClover.rkt}
+@require{../choices.rkt}
+@require{../literacy.rkt}
 
-@(require "../../literacy.rkt")
+@require{4LeafClover.rkt}
 
 @(require geofun/vector)
 
@@ -168,7 +168,7 @@ D 选项一看就让人头大，如果真实的考试要求你计算最大值，
 由此可以进一步计算出@${A}点坐标是@${\left(\frac{6}{5}, \frac{3}{5}\right)}。
 你可以试试直接在第二象限证明原不等式。
 
-本次证明的精髓在于@focus{利用曲线方程关于@${y = x}的对称性游刃有余地升次和降次}。
+本例证明的精髓在于@focus{利用曲线方程关于@${y = x}的对称性游刃有余地升次和降次}。
 表面看是在费劲地处理不等式，实际上是在听@emph{出题人}讲曲线的对称故事。
 愿你能从中感受到几何与代数的统一美。
 

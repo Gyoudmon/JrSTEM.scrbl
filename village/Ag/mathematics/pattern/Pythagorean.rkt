@@ -148,6 +148,16 @@
                                           (geo-anti-diagonal #:stroke (desc-stroke #:width 0.5 #:color color #:cap 'round)
                                                              dsize dsize))))))
 
+(define banner.dia : Geo
+  (let* ([arrow (geo-arrow 16.0 45.0)]
+         [color (rgb* 'ForestGreen)]
+         [lhs (pythagorean-half-square 5 color <)]
+         [rhs (pythagorean-half-square 5 color >)])
+    (geo-hc-append #:gapsize 8.0
+                    (geo-lc-superimpose lhs (geo-inset rhs 0.0 6.0))
+                    arrow
+                    (geo-lc-superimpose lhs rhs))))
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 (module+ main
   (geo-frame (pythagorean-sequence (list 1 3 6 10 15 21 28 36)))
@@ -164,4 +174,6 @@
                  (pythagorean-square 4))
 
   2triangles->square
-  limit.dia)
+  limit.dia
+
+  banner.dia)

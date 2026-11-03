@@ -24,11 +24,6 @@
   (+ (abs (cos θ))
      (abs (sin θ))))
 
-(define (clover [n : Real]) : (-> Real (Option Real))
-  (lambda [[θ : Real]]
-    (+ (sqrt (abs (sin (* n θ))))
-       (sqrt (abs (cos (* n θ)))))))
-
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 (define xyrange (cons -1.5 +1.5))
 (define tick-engine (plot-fixed-ticks '(-3 -2 -1 0 1 2 3)))
@@ -109,18 +104,25 @@
                   (points (list 2) #:color black)
                   (lines (list 0 6/5+3/5i 2) #:marker the-bullet.mrk)
                   (lines (list -6/5+3/5i 6/5+3/5i) #:color grey #:dash 'long-dash #:width 1.0)
-                  (sticker (geo-text "Θ") +1/2+1/2i #:color 'DimGrey #:offset -12)
-                  (sticker (geo-text "A'(-1.2, 0.6)" plot-preset-marker-font) -6/5+3/5i 'rc #:color 'DimGrey  #:offset -8.0)
-                  (sticker (geo-text "B'" plot-preset-marker-font) -2.0 #:color 'DimGrey #:offset +12i)
+                  (sticker (geo-text "Θ") +1/2+1/2i #:id 'aux #:color 'DimGrey #:offset -12)
+                  (sticker (geo-text "A'(-1.2, 0.6)" plot-preset-marker-font) -6/5+3/5i 'rc #:color 'aux #:offset -8.0)
+                  (sticker (geo-text "B'" plot-preset-marker-font) -2.0 #:color 'aux #:offset +12i)
                   (sticker (geo-text "A(1.2, 0.6)" plot-preset-marker-font) +6/5+3/5i 'lc #:color black #:offset +8.0)
                   (sticker (geo-text "B" plot-preset-marker-font)  +2.0 #:color black #:offset +12i)))
 
-(define lemniscate.plot
-  (plot-cartesian #:x-range (cons -2 2) #:y-range (cons -2 2)
+(define banner.plot
+  (plot-cartesian #:x-range (cons -2.0 2.0) #:y-range (cons 0.0 1.5)
                   #:x-grid-style grid-style
-                  ;#:x-ticks (plot-fixed-ticks '(-1 0 1))
-                  #:frame white
-                  (polar (clover 2) #:label #false)))
+                  #:width 300
+                  (polar omega 0 pi #:label #false)
+                  (points (list -2 -6/5+3/5i 1+i) #:color grey)
+                  (points (list 1/2+1/2i 2) #:color black)
+                  (lines (list 0 6/5+3/5i 2) #:marker the-bullet.mrk)
+                  (sticker (geo-text "Θ") +1/2+1/2i #:color black #:offset -12)
+                  (sticker (geo-text "A'" plot-preset-marker-font) -6/5+3/5i #:color 'DimGrey  #:offset -12.0)
+                  (sticker (geo-text "B'" plot-preset-marker-font) -2.0 #:color 'DimGrey #:offset +12i)
+                  (sticker (geo-text "A" plot-preset-marker-font) +6/5+3/5i #:color black #:offset +12.0)
+                  (sticker (geo-text "B" plot-preset-marker-font)  +2.0 #:color black #:offset +12i)))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 (module+ main
@@ -128,4 +130,4 @@
   (geo-hc-append circle.plot abs-x.plot abs-y.plot)
   (geo-hb-append omega.plot distance.plot)
   lin2dots.plot
-  lemniscate.plot)
+  banner.plot)

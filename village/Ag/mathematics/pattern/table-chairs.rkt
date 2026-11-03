@@ -61,6 +61,8 @@
   (geo-hc-append #:gapsize 128.0
                  1table+chairs 2tables+chairs 3tables+chairs))
 
+(define banner.dia hi-tables+chairs)
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 (module+ main
   tables+chairs

@@ -78,7 +78,7 @@
                                  (+ 1.2 (* (random) 0.50)))))))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-(define mini-icon (geo-inset (bacteriophage-logo 128.0 #:sheath-length 0.0)))
+(define mini-icon (bacteriophage-logo 128.0 #:sheath-length 0.0))
 (define splash-STEM (geo-interdisciplinary-screen))
 (define separator (geo-separator))
 

@@ -213,6 +213,16 @@
                   (for/list : (Listof Geo) ([n (list 3 4 5 6)])
                     ((inst note-snake-matrix Integer) n values mtx-construction-style))))
 
+(define banner.plot : Geo
+  (plot-integer-line #:range (cons 0 6)
+                     #:style (make-plot-axis-style #:tip (make-plot-axis-tip-style #:positive-margin (&% 16) #:negative-margin (&% 0.618)))
+                     #:mark-style darkcyan-style
+                     #:mark-template (plot-template (&% 220) pi/2 #:desc snake-desc #:shape 'bullet)
+                     #:ticks (plot-fixed-ticks 0 12 1)
+                     #:length 300.0
+                     #:label "n"
+                     odd-seq))
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 (module+ main
   idx-matrix
@@ -226,4 +236,6 @@
   
   (note-original-snake-matrix 8 odd-seq)
   (note-snake-matrix-diagonal 11 odd-seq)
-  odd-seq-line)
+  odd-seq-line
+
+  banner.plot)

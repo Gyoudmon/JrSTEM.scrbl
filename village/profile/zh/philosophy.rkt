@@ -9,7 +9,7 @@
 (define-flowchart! prepare.flow
   #:parameterize ([default-flow-track-label-rotate? #true]
                   [default-flow-track-label-inline? #false])
-  #:where ([shell (string->symbol "λ认识 Shell\n[初识函数]")])
+  #:where ([shell (string->symbol "λ认识 Shell")])
   [#:start-name "序章"] #:-
   (move-down 1 shell)
 
@@ -28,9 +28,9 @@
        
         [=> (move-down 'λ|胡克定律探究实验|)]]]
 
-   [=> (move-down 1.6 (string->symbol "λ位值概念与移位运算") "数学入口")
-       (move-down 1 'λ|数值的不同进制展开|)
-       (move-down 1 (string->symbol "λ扩展与应用\n时分秒、256进制、RGB色彩空间"))
+   [=> (move-down 1.6 (string->symbol "λ位值概念") "数学入口")
+       (move-down 1 'λ|进制展开式|)
+       (move-down 1 (string->symbol "λ设计 RGB 色彩空间"))
 
        (move-down '=-)]
 
@@ -53,8 +53,33 @@
   (sidestep-left 2)
   (move-left 2 '|/doc//[name]/workspace/| (cons #false "mkdir")))
 
+(define-flowchart! prepare-for-talk.flow
+  #:parameterize ([default-flow-track-label-rotate? #true]
+                  [default-flow-track-label-inline? #false])
+  #:where ([shell (string->symbol "λ认识 Shell")])
+  [#:start-name "序章"] #:-
+  (move-down 1 shell)
+
+  [#:tree (move-down 1 '#:-=)
+
+   [=> (move-down 1.6 (string->symbol "λ位值概念") "数学入口")
+       (move-down 1 (string->symbol "λ设计三原色色彩空间"))
+       (move-down 1 '=-)
+       (move-down 1 (string->symbol "&PBL."))]
+
+   [=> (move-left 1.5 #false "写作入口")
+       (move-down 1.6 'λ|踢猫效应游戏|)
+       (move-down 1 'λ|过程式 vs 对象式|)
+       (L-step '=-)]
+   
+   [=> (move-right 1.5 #false "奥数入口")
+       (move-down 1.6 (string->symbol "λ数列(递推/通项)"))
+       (move-down 1 'λ|胡克定律探究实验|)
+       (L-step '=-)]])
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-(define title : String "JrLab 项目制编程教学体系\n@架构师的跨学科课堂")
+(define JrLab : Symbol 'JrLab#subsystem)
+(define title : String "JrLab 跨学科编程教育教学实施\n@架构师的跨学科课堂")
 
 (define pbl-colorize : UC-Block-Theme-Adjuster
   (lambda [style id stereotype]
@@ -73,7 +98,7 @@
 (define pbl-desc
   #hasheq((#:Researcher . "教研老师")
           (#:Teacher . "教学老师")
-          (#:Student . "学生")
+          (#:Student . "青少年学生")
           (#:Parent . "家长")
           (arch#dev . "设计教学引擎")
           (code#dev . "实现教学引擎")
@@ -99,55 +124,108 @@
   #:parameterize ([default-uc-block-theme-adjuster pbl-colorize])
   [#:start-name "软件工程师" #:block-desc pbl-desc] #:-
 
-  (actor-use 2.5 -pi/8 'arch#dev)
-  (actor-use 2.5 0 'code#dev)
-  (actor-use 2.5 +pi/8 'train)
+  [#:zone JrLab system #:desc title
+   (actor-use 2.5 -pi/8 'arch#dev)
+   (actor-use 2.5 0 'code#dev)
+   (actor-use 2.5 +pi/8 'train)
   
-  (focus 'code#dev)
-  (case-extend 2.5 +0 'asset)
-  
-  (focus 'arch#dev)
-  (case-include 2.5 +0 'api#dev)
-  
-  (focus 'train)
-  (case-include 2 0.0 'example#edu)
-  (case-extend 2 +pi/2 'develop#edu)
+   (focus 'code#dev)
+   (case-extend 2.5 +0 'asset)
+   
+   (focus 'arch#dev)
+   (case-include 2.5 +0 'api#dev)
+   
+   (focus 'train)
+   (case-include 2 0.0 'example#edu)
+   (case-extend 2 +pi/2 'develop#edu)]
 
   (jump-to 0.5+6.25i '#:Teacher)
-  (actor-use 2 -pi/6 'fit#edu!)
-  (actor-use 2.75 0 'deploy)
-  (actor-use 3 +pi/8 'report#stu)
+
+  [#:with-zone JrLab
+   (actor-use 2 -pi/6 'fit#edu!)
+   (actor-use 2.75 0 'deploy)
+   (actor-use 3 +pi/8 'report#stu)]
   
   [#:tree (jump-up 3.0 '#:Researcher)
-   [=> (actor-use 1.5 +pi/6 'demo#edu)
-       (actor-use 'develop#edu)
-       (case-include 'example#edu)]
-   [=> (actor-generalize '#:Teacher)]]
+   [=> [#:with-zone JrLab
+        (actor-use 1.5 +pi/6 'demo#edu)
+        (actor-use 'develop#edu)
+        (case-include 'example#edu)]]
+   [=> [#:with-zone JrLab
+        (actor-generalize '#:Teacher)]]]
 
   (focus 'develop#edu)
-  (case-include 2.25 -pi/8 'trade-off#edu!)
-  (case-extend 2.25 0.0 'experiment#edu)
-  (case-include 1.85 +pi/5 'cthinking#stu!)
+  [#:with-zone JrLab
+   (case-include 2.25 -pi/8 'trade-off#edu!)
+   (case-extend 2.25 0.0 'experiment#edu)
+   (case-include 1.85 +pi/5 'cthinking#stu!)]
 
   (focus '#:Teacher)
   [#:tree (jump-right 6 '#:Student)
-   [=> (actor-use 2.0 -11pi/12 'dup#stu)
-       (actor-use 2.5 -2pi/3 'experiment#stu)
-       (actor-use 'report#stu)]
-   [=> (actor-use 'deploy)]
+   [=> [#:with-zone JrLab
+        (actor-use 2.0 -11pi/12 'dup#stu)
+        (actor-use 2.5 -2pi/3 'experiment#stu)
+        (actor-use 'report#stu)]]
+   [=> [#:with-zone JrLab
+        (actor-use 'deploy)]]
    [=> (jump-up 2.25 '#:Parent)]]
   
-  (extend 'fit#edu! 'cthinking#stu!)
-  (extend 'dup#stu 'cthinking#stu!)
-  (extend 'dup#stu 'experiment#stu)
+  [#:with-zone JrLab
+   (extend 'fit#edu! 'cthinking#stu!)
+   (extend 'dup#stu 'cthinking#stu!)
+   (extend 'dup#stu 'experiment#stu)]
 
-  (jump-to 1-2.5i '#:.sys)
-  (T-step 5+10.5i title)
-  (T-step '#:.sys)
+  (note '#:Parent 1 pi/4 "首任老师" "表现出重视" "支持孩子学习"))
+
+(define-use-case-diagram! pbl-for-talk.uc #:start '#:Engineer
+  #:parameterize ([default-uc-block-theme-adjuster pbl-colorize])
+  [#:start-name "软件工程师" #:block-desc pbl-desc] #:-
+
+  [#:zone JrLab system #:desc "跨学科编程教育"
+   (actor-use 2.5 0 'arch#dev)
+   
+   (focus 'arch#dev)
+   (case-include 2.5 +0 'api#dev)]
+
+  (jump-to 0.5+5.25i '#:Teacher)
+
+  [#:with-zone JrLab
+   (actor-use 2.0 -pi/6 'fit#edu!)
+   (actor-use 2.75 0 'deploy)
+   (actor-use 3 +pi/8 'report#stu)]
+  
+  [#:tree (jump-up 3.25 '#:Researcher)
+   [=> [#:with-zone JrLab
+        (actor-use 1.75 0 'develop#edu)]]
+   [=> [#:with-zone JrLab
+        (actor-generalize '#:Teacher)]]]
+
+  (focus 'develop#edu)
+  [#:with-zone JrLab
+   (case-include 2.25 -pi/6 'trade-off#edu!)
+   (case-extend 2.25 0.0 'experiment#edu)
+   (case-include 1.85 +pi/5 'cthinking#stu!)]
+
+  (focus '#:Teacher)
+  [#:tree (jump-right 6 '#:Student)
+   [=> [#:with-zone JrLab
+        (actor-use 2.0 -11pi/12 'dup#stu)
+        (actor-use 2.5 -2pi/3 'experiment#stu)
+        (actor-use 'report#stu)]]
+   [=> [#:with-zone JrLab
+        (actor-use 'deploy)]]
+   [=> (jump-up 2.25 '#:Parent)]]
+  
+  [#:with-zone JrLab
+   (extend 'fit#edu! 'cthinking#stu!)
+   (extend 'dup#stu 'cthinking#stu!)
+   (extend 'dup#stu 'experiment#stu)]
 
   (note '#:Parent 1 pi/4 "首任老师" "表现出重视" "支持孩子学习"))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 (module+ main
   prepare.flow
-  pbl.uc)
+  pbl.uc
+  prepare-for-talk.flow
+  pbl-for-talk.uc)
