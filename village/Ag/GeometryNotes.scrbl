@@ -12,7 +12,7 @@
  #:subtitle "架构师的跨学科课堂·学神札记"
  #:figure @(geo-scale pattern-cover-image 1.5)
  #:hide-version? #true
- ]{古典几何}
+ ]{几何交错}
 
 @;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 @texbook-frontmatter[#:docls-book? #true]
@@ -20,10 +20,11 @@
 @handbook-preface-section{序}
 
 本卷隶属于《学神札记》系列教学作品，
-聚焦于欧几里德几何中的平面与立体图形，
+首先聚焦于欧几里德几何中的平面与立体图形，
 以及支撑它们的公理、定理与推理体系。
-与其他合集不同的是，
-古典几何的训练目标极大可能不会延续到大学。
+
+但鉴于这套体系极大概率不会延续到大学，
+本卷本也会从不同角度给出衔接大学课程的多重几何视角。
 
 @handbook-smart-table[#:phantom? #true]
 @texbook-mainmatter[#:docls-book? #true]

@@ -10,7 +10,7 @@
  #:documentclass 'amsbook
  #:document-options '(openany oneside)
  #:subtitle "架构师的跨学科课堂"
- #:figure @(geo-scale pattern-cover-image 1.5)
+ #:figure @(geo-scale the-cover-image 1.5)
  #:hide-version? #true
  #:author (list "作者： 居老师"
                 "微信： mjustem")

@@ -32,7 +32,7 @@
         (+ (fib (- n 1))
            (fib (- n 2))))))
 
-(define pattern-cover-image
+(define the-cover-image
   (plot-integer-line #:range (cons 0 9)
                      #:style (make-plot-axis-style #:tip (make-plot-axis-tip-style #:positive-margin (&% 6.18) #:negative-margin (&% 0.618)))
                      #:mark-style darkcyan-style
@@ -40,6 +40,15 @@
                      #:label "n"
                      fib))
 
+(define the-cover-image-for-wechat
+  (plot-integer-line #:range (cons 0 9)
+                     #:mark-style darkcyan-style
+                     #:mark-template (plot-template (&% 220) pi/2 #:desc fib-desc)
+                     #:length 200
+                     #:label "n"
+                     fib))
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 (module+ main
-  pattern-cover-image)
+  the-cover-image
+  the-cover-image-for-wechat)
