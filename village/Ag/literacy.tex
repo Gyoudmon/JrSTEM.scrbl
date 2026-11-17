@@ -94,6 +94,22 @@
     #3
   \end{tcolorbox}}
 
+\newcommand{\noteSolutionWithFigure}[6]{
+  \begin{tcolorbox}[
+    enhanced, breakable, frame hidden,
+    sidebyside align=top seam, sidebyside gap=#6ex,
+    sidebyside, righthand ratio=#5, 
+    title={#1 \small{#2}}, fonttitle=\bfseries\sffamily,
+    attach boxed title to top left={ xshift=1.618em, yshift=-2.5mm },
+    boxed title style={ colback=ForestGreen!50!white, drop fuzzy shadow },
+    borderline north={0.5pt}{0.5pt}{ForestGreen!50},
+    coltext=Black, colback=GhostWhite, colframe=WhiteSmoke,
+    sharp corners=north, arc=1em, top=1.5em, bottom=1.2em]
+    #3
+    \tcblower
+    #4
+  \end{tcolorbox}}
+
 \newcommand{\noteCriticalThinking}[4]{
    \begin{tcolorbox}[
      enhanced, breakable, frame hidden,

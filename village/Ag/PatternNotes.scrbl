@@ -32,6 +32,7 @@
 
 @$tex:newcounter[note-latex-anchor]
 
+@include-section{mathematics/pattern/partner.scrbl}
 @include-section{mathematics/pattern/table-chairs.scrbl}
 @include-section{mathematics/pattern/Pythagorean.scrbl}
 @include-section{mathematics/pattern/SquareSpiral.scrbl}

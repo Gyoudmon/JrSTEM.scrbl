@@ -1,7 +1,7 @@
 #lang scribble/book
 
 @require{literacy.rkt}
-@require{coordinates/cover.rkt}
+@require{mathematics/geometry/cover.rkt}
 
 @(require geofun/vector)
 
@@ -10,7 +10,7 @@
  #:documentclass 'amsbook
  #:document-options '(openany oneside)
  #:subtitle "架构师的跨学科课堂·学神札记"
- #:figure @(geo-scale pattern-cover-image 1.5)
+ #:figure @(geo-scale the-cover-image 1.5)
  #:hide-version? #true
  ]{几何交错}
 

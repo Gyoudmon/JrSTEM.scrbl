@@ -174,7 +174,7 @@ Shell 最重要的启蒙价值是引出那个我们称为“函数”的东西�
 
 @tamer-figure!['hscipher.flow "同音替换密码"]{
  @(list @(para (stone-image "architecture/hsdecrypt.png" #:scale 0.75) @elem{课堂现场照片})
-        @(para (geo-scale hsdec.flow 0.25) @elem{解密流程图})
+        @(para (geo-scale hsdec.flow 0.5) @elem{解密流程图})
         @(para (stone-image "architecture/hsdecrypt.cpp.png" #:scale 0.35) @elem{解密程序(C++)}))}
 
 从唤起学生兴趣的角度来说，

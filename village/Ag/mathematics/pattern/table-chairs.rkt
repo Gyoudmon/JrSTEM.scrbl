@@ -66,7 +66,7 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 (module+ main
   tables+chairs
-  hi-tables+chairs
+  banner.dia
 
   (define (c [n : Natural]) : Natural
     (+ (* 2 n) 4))

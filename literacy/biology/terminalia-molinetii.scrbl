@@ -15,7 +15,7 @@
 
 @(let ([tm-scale 0.265])
    @tamer-figure!['two-bin-trees @list{图中有两棵树，一棵是@tech{二叉树}，另一棵也是@tech[#:key "pseudodichotomous"]{@:val{二叉树}}}]{
- @(para (geo-scale the-binary-tree (/ (* 1000 tm-scale) (geo-height the-binary-tree))))
+ @(para (geo-scale the-binary-tree (/ (* 2000 tm-scale) (geo-height the-binary-tree))))
  @(para (stone-image "biology/terminalia-molinetii/terminalia-molinetii.png" #:scale tm-scale))})
 
 @handbook-scenario{二叉树}
@@ -47,7 +47,7 @@ Gemini 和 ChatGPT 都会说“这是真实树木的概率不高”，
 大家更习惯叫它“尖刺黑橄榄”或“矮黑橄榄”，
 只不过，叫橄榄的植物挺多的，而亲缘关系并不近。
 
-@tamer-figure!['angiosperm "被子植物支序简图"]{@(psd-image "biology/terminalia-molinetii/angiosperm.psd" #:scale 0.5)}
+@tamer-figure!['angiosperm "被子植物支序简图"]{@(psd-image "biology/terminalia-molinetii/angiosperm.psd")}
 
 @fig-ref{angiosperm}中给尖刺榄仁的配图最早出现在互联网的时间是 2008 年，
 这就进一步佐证了自然界确实存在不自然的东西。
@@ -69,7 +69,7 @@ Gemini 和 ChatGPT 都会说“这是真实树木的概率不高”，
 
 今天换个视角，先看两幅植物素描像：
 
-@(let ([s 0.62])
+@(let ([s 1.24])
    @tamer-figure!['sketch "植物形态素描"]{
  @(para (geo-scale the-woody-plant s) (geo-desc the-woody-plant))
  @(para (geo-scale the-herbaceous-plant s) (geo-desc the-herbaceous-plant))})
@@ -82,7 +82,7 @@ Gemini 和 ChatGPT 都会说“这是真实树木的概率不高”，
 
 @handbook-action{单轴分枝：莽到极致的向阳而生}
 
-@(let ([ms 0.48])
+@(let ([ms 0.96])
    @tamer-figure!['Mbranching (format "高等植物分枝模式: ~a" (geo-desc the-monopodial-branching)) #:sub-align 'center]{
  @(para (geo-scale the-monopodial-branching ms) "理论模型示意图")
  @(para (geo-scale the-standard-tree/30 ms) (geo-desc the-standard-tree/30))})
@@ -156,7 +156,7 @@ Gemini 和 ChatGPT 都会说“这是真实树木的概率不高”，
  @item{重复规则 @:sym{TR}}]
 请先自己对照规则和@fig-ref{TR}细细体会一棵标准的树是如何长出来的。
 
-@(let ([step 8])
+@(let ([step 16])
    @tamer-figure!['TR @list{@:sym{TR}规则快照：所有芽向前移动，各产生两个新芽，新芽有规律地转向}]{
  @(para (colorful-tree*! (new-renamon step) #:angle pi/6 #:order 0) "种子发芽了")
  @(para (colorful-tree*! (new-renamon step) #:angle pi/6 #:order 1) "标准树雏形(一阶树)")
@@ -182,8 +182,8 @@ Gemini 和 ChatGPT 都会说“这是真实树木的概率不高”，
 这就是为什么这棵标准树可以通过克隆和嫁接比它低一阶的树来刻画。
 
 @tamer-figure!['TR.act @list{扁平化的 @:sym{TR} 规则@~}]{
- @(para @(geo-scale @tr.act 0.45) "活动图")
- @(para @(geo-scale @the-call-tree 0.6) @list{三阶 @:sym{FF} 的@tech{二叉树}展开})}
+ @(para @(geo-scale @tr.act 0.90) "活动图")
+ @(para @(geo-scale @the-call-tree 1.2) @list{三阶 @:sym{FF} 的@tech{二叉树}展开})}
 
 另一个产生以假乱真@tech{顶端优势}的秘诀是规则 @:sym{FF}，
 它每一轮重复都会两次执行自己。
@@ -205,10 +205,9 @@ Gemini 和 ChatGPT 都会说“这是真实树木的概率不高”，
 
 @handbook-action{合轴分枝：拒绝内卷方能各显神通}
 
-@(let ([ms 0.60]
-       [ts 0.36])
+@(let ([ts 0.36])
    @tamer-figure!['Sbranching (format "高等植物分枝模式: ~a" (geo-desc the-sympodial-branching))]{
- @(para @(geo-scale the-sympodial-branching ms) @list{理论模型示意图(含多种特例)})
+ @(para @(geo-scale the-sympodial-branching 1.2) @list{理论模型示意图(含多种特例)})
  @(para @list{})
  @(para (stone-image "biology/terminalia-molinetii/the-pedunculate-oak.png" #:scale ts) "英国栎")
  @(para (stone-image "biology/terminalia-molinetii/forget-not-me-flower.png" #:scale ts) "勿忘草")})
@@ -274,7 +273,7 @@ Gemini 和 ChatGPT 都会说“这是真实树木的概率不高”，
 
 @(define (the-stochastic-tree order angle desc)
    (define tree (the-tree*! #:order order (make-renamon 50 #:stroke track-pen #:angle (~rad angle 'deg) #:desc desc)))
-   @(para @(geo-scale tree 0.5) (geo-desc tree)))
+   @(para tree (geo-desc tree)))
 
 @tamer-figure!['ST @list{引入了随机性的@tech{分形}规则}]{
  @(the-stochastic-tree 10 22.5 "常规树")
@@ -397,12 +396,12 @@ Gemini 和 ChatGPT 都会说“这是真实树木的概率不高”，
              (define-renamon-rule! H #:= FF + [=> [=> - H] H] - FF [=> - FF H] + H #:- F)]
 
 @tamer-figure!['more-example @list{@fig-ref*[#:subidx 'a]{sketch} 和 @fig-ref*[#:subidx 'b]{sketch}生成规则，从一阶到三阶}]{
- @(para (geo-hb-append (woody-plant*! (new-plain-renamon 6.0 1) #:order 1)
-                       (herbaceous-plant*! (new-plain-renamon 8.0 2) #:order 1)))
- @(para (geo-hb-append (woody-plant*! (new-plain-renamon 6.0 1) #:order 2)
-                       (herbaceous-plant*! (new-plain-renamon 8.0 2) #:order 2)))
- @(para (geo-hb-append (woody-plant*! (new-plain-renamon 6.0 1) #:order 3)
-                       (herbaceous-plant*! (new-plain-renamon 8.0 2) #:order 3)))
+ @(para (geo-hb-append (woody-plant*! (new-plain-renamon 12.0 1) #:order 1)
+                       (herbaceous-plant*! (new-plain-renamon 16.0 2) #:order 1)))
+ @(para (geo-hb-append (woody-plant*! (new-plain-renamon 12.0 1) #:order 2)
+                       (herbaceous-plant*! (new-plain-renamon 16.0 2) #:order 2)))
+ @(para (geo-hb-append (woody-plant*! (new-plain-renamon 12.0 1) #:order 3)
+                       (herbaceous-plant*! (new-plain-renamon 16.0 2) #:order 3)))
  @(para @list{})}
 
 @handbook-scenario{二歧分枝：一生二、二生四、四生叶脉网络}
@@ -422,8 +421,8 @@ Gemini 和 ChatGPT 都会说“这是真实树木的概率不高”，
 
 @(let ([ts 0.54])
    @tamer-figure!['Dbranching (format "高等植物分枝模式: ~a" (geo-desc the-dichotomous-branching))]{
- @(para (geo-scale the-dichotomous-branching 0.60) "早期维管植物示意图")
- @(para (geo-scale the-dichotomous-clade-tree 0.42) "二歧分枝植物支序简图")
+ @(para (geo-scale the-dichotomous-branching 1.200) "早期维管植物示意图")
+ @(para (geo-scale the-dichotomous-clade-tree 0.84) "二歧分枝植物支序简图")
  
  @(para (stone-image "biology/terminalia-molinetii/lycopodium.png" #:scale ts)  "石松(均等分枝)")
  @(para (stone-image "biology/terminalia-molinetii/selaginella.png" #:scale ts) "卷柏(不等分枝)")})
@@ -505,7 +504,7 @@ Gemini 和 ChatGPT 都会说“这是真实树木的概率不高”，
 于是，二歧分枝演化成了二歧叶脉，
 绝大多数真叶植物又进一步把它升级成了网状叶脉。
 
-@tamer-figure!['megaphyll "二歧分枝真叶植物支序简图"]{@(psd-image "biology/terminalia-molinetii/megaphyll.psd" #:scale 0.5)}
+@tamer-figure!['megaphyll "二歧分枝真叶植物支序简图"]{@(psd-image "biology/terminalia-molinetii/megaphyll.psd")}
 
 @fig-ref{megaphyll}罗列了真叶植物中依然保留有明显二歧分枝特点的典型植物。
 其中，银杏和铁线蕨忠实地保留了祖先特征，

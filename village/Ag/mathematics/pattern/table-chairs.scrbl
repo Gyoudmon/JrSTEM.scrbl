@@ -26,6 +26,7 @@
  (1). 1张餐桌可坐6人，2张餐桌可坐 _____ 人。
  
  (2). 按照图中方式继续排列餐桌，完成下表：
+ @linebreak[]
  @centered{
   @tabular[#:pad '(5.6 0)
            #:column-properties '(border)
@@ -38,6 +39,7 @@
 这是解此类问题的钥匙。
 
 @note-solution{@bold{答：} 2张餐桌可坐 8 人。
+ @linebreak[]               
  @centered{
   @tabular[#:pad '(5.2 0)
            #:column-properties '((center border))

@@ -179,7 +179,7 @@
 
 (define-use-case-diagram! pbl-for-talk.uc #:start '#:Engineer
   #:parameterize ([default-uc-block-theme-adjuster pbl-colorize])
-  [#:start-name "软件工程师" #:block-desc pbl-desc] #:-
+  [#:start-name "软件工程师" #:block-desc pbl-desc #:frame 'White] #:-
 
   [#:zone JrLab system #:desc "跨学科编程教育"
    (actor-use 2.5 0 'arch#dev)

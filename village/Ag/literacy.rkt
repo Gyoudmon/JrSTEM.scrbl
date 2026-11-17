@@ -50,6 +50,7 @@
 (define note-critical-thinking-style (make-style "noteCriticalThinking" '(multicommand)))
 (define note-proof-style (make-style "noteProof" '(multicommand)))
 (define note-solution-style (make-style "noteSolution" '(multicommand)))
+(define note-solution+figure-style (make-style "noteSolutionWithFigure" '(multicommand)))
 (define note-complain-style (make-style "noteComplain" null))
 (define note-bonus-style (make-style "noteBonus" null))
 (define note-emph-style (make-style "noteEmph" null))
@@ -77,17 +78,21 @@
      (if (not figure) note-problem-style note-problem+figure-style))))
 
 (define note-solution
-  (lambda [#:tag [maybe-tag #false] . paras]
+  (lambda [#:tag [maybe-tag #false] #:figure [figure #false] #:figure% [fw% 0.32] #:gap:ex [gap 4] . paras]
     (define tag (or maybe-tag (gensym 'sol:)))
     
     (make-tamer-indexed-traverse-block
      #:latex-anchor note-latex-anchor
      (λ [type chapter-index current-index]
        (values tag
-               (list (para (format "λ普通攻略 ~a.~a" chapter-index current-index))
-                     (nested (decode-flow paras)))))
+               (list* (para (format "λ普通攻略 ~a.~a" chapter-index current-index))
+                      (nested (apply tamer-indent-paragraphs paras))
+                      (cond [(not figure) null]
+                            [else (list (para figure)
+                                        (para (number->string fw%))
+                                        (para (number->string gap)))]))))
      note-solution-index-type
-     note-solution-style)))
+     (if (not figure) note-solution-style note-solution+figure-style))))
 
 (define note-proof
   (lambda paras

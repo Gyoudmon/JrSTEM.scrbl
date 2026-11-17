@@ -168,10 +168,14 @@
       [(#:h1 #:h2 #:h3 S #:s2 #:s4) (make-geo-sticker body 'ct +4.0i)]
       [(N #:s1 #:s3) (make-geo-sticker body 'cb -4.0i)])))
 
-(define-renamon! monopodial-branching [#:make-avatar internode #:angle pi/4 #:desc "单轴分枝"
-                                       #:stroke higher-axial-pen #:halo-stroke higher-trunk-pen
-                                       #:anchor 'A
-                                       100 pi/2] #:-
+(define new-higher-branching-renamon : (->* () (Positive-Real #:desc (Option String)) Renamon)
+  (lambda [[stepsize 100] #:desc [desc #false]]
+    (make-renamon #:make-avatar internode #:angle pi/4 #:desc desc
+                  #:stroke higher-axial-pen #:halo-stroke higher-trunk-pen
+                  #:anchor 'A
+                  stepsize pi/2)))
+
+(define-renamon-generator! monopodial-branching #:-
   (F 0.9 'B @)
   [=> (+ 1.5) (F sL^1 'B1 @)
       [=> (F (* sL^1 0.9) 'B2 @)
@@ -181,7 +185,7 @@
           [=> + (f (* sL^2 0.9) #:~ apex-branch #:@ apex)]
           [=> (f (* sL^2 0.9) '#:B12 #:~ apex-branch #:@ apex)]]
       [=> + (f sL^2 #:~ apex-branch #:@ apex)]]
-
+  
   (F 1 'C @)
   [=> (- 1.5) (F sL^1 'C1 @)
       [=> (f (* sL^1 0.9) '#:C2 #:~ apex-branch #:@ apex)]
@@ -191,10 +195,7 @@
   [=> (f 0.6561 '#:E #:~ apex-branch #:@ apex)]
   [=> (+ 1.0) (f (* sL^1 0.81) #:~ apex-branch #:@ apex)])
 
-(define-renamon! sympodial-branching [#:make-avatar internode #:angle pi/4 #:desc "合轴分枝"
-                                      #:stroke higher-axial-pen #:halo-stroke higher-trunk-pen
-                                      #:anchor 'A
-                                      100 pi/2] #:-
+(define-renamon-generator! sympodial-branching #:-
   (F 0.6 'B)
   [=> (+ 0.5 @) (drift 0.6+0.15i (list 0.3) 'H)
       [=> (+ 0.6 @) (F 0.3 '#:h1)
@@ -203,7 +204,7 @@
               [=> (F 0.1 #:@ aborted)]]
           [=> (F 0.1 #:@ aborted)]]
       (F 0.1 @ aborted)]
-
+  
   (F 0.2 'C)
   [=> (- @)
       (F 0.5 'M)
@@ -211,7 +212,7 @@
           [=> (+ @) (F 0.5 '#:pa #:@) (f 0.45 '#:pb #:~ apex-branch #:@ apex)]
           [=> (- @) (F 0.4 '#:p1 #:@) (f 0.38 '#:p2 #:~ apex-branch #:@ apex)]
           (F 0.1 @ aborted)]
-
+      
       (F 0.2 'N)
       [=> (- @) (drift 0.6+0.15i (list 0.3) 'S)
           [=> (- @) (F 0.3 '#:s1)
@@ -224,42 +225,52 @@
           (F 0.1 @ aborted)]
       (F 0.2) (stick aborted)]
   (F 0.2 @ aborted))
+    
+(define make-true-dichotomous-branching : (->* () (Positive-Real) Renamon)
+  (lambda [[stepsize 100]]
+    (define-renamon! true-dichotomous-branching [#:make-avatar apex #:angle pi/4 #:desc "二歧分枝"
+                                                 #:stroke lower-axial-pen #:halo-stroke lower-trunk-pen
+                                                 #:anchor 'o
+                                                 stepsize pi/3] #:-
+      (drift 0.25-0.10i (list 0.125))
+      [=> (drift 0.50-0.20i (list 0.20))
+          [=> (drift 1.0-0.20i (list 0.9-0.30i) 'r2)
+              (stick rhizoid 'rt -0.03i) ; the 2nd
+              (drift 0.6+0.35i (list 0.1))
+              [=> (drift 0.50+0.18i (list 0.30+0.15i 0.40+0.15i))
+                  [=> (drift 1.0+0.20i (list 0.30+0.20i) #:@ spore)]
+                  [=> (drift 1.0-0.10i (list 0.30-0.25i) #:@ spore)]]
+              [=> (drift 0.50-0.25i (list 0.30-0.25i) 'r #:@)]]
+          [=> (drift 1.5-0.10i (list 1.40-0.15i) 'r3)
+              (stick rhizoid 'ct -0.005-0.02i) ; the 3rd
+              (drift 0.5+0.50i (list 0.15) 's #:@)]]
+      [=> - (drift 0.75-0.15i (list 0.2+0.15i 0.65-0.20i) 'r1)
+          (stick rhizoid 'ct -0.015i) ; the 1st
+          (drift 0.35+0.4i (list 0.10))
+          [=> (drift 0.75+0.15i (list 0.5))
+              [=> (drift 0.50+0.15i (list 0.30+0.15i))
+                  [=> (drift 0.40+0.05i (list 0.20+0.05i) #:@ spore)]
+                  [=> (drift 0.40-0.10i (list 0.20-0.10i) #:@ spore)]]
+              [=> (drift 0.50-0.15i (list 0.30-0.15i))
+                  [=> (drift 0.40+0.05i (list 0.20+0.05i) #:@ spore)]
+                  [=> (drift 0.40-0.10i (list 0.20-0.10i) #:@ spore)]]]
+          [=> (drift 0.50-0.25i (list 0.4))
+              (drift 1.00-0.50i (list 0.20))
+              (drift 0.15+0.05i (list 0.10) 'r4)
+              (stick rhizoid 'rt -0.02i #| the 4th |#)
+              (F 0.05 't #:@)]])
 
-(define-renamon! true-dichotomous-branching [#:make-avatar apex #:angle pi/4 #:desc "二歧分枝"
-                                             #:stroke lower-axial-pen #:halo-stroke lower-trunk-pen
-                                             #:anchor 'o
-                                             100 pi/3] #:-
-  (drift 0.25-0.10i (list 0.125))
-  [=> (drift 0.50-0.20i (list 0.20))
-      [=> (drift 1.0-0.20i (list 0.9-0.30i) 'r2)
-          (stick rhizoid 'rt -0.03i) ; the 2nd
-          (drift 0.6+0.35i (list 0.1))
-          [=> (drift 0.50+0.18i (list 0.30+0.15i 0.40+0.15i))
-              [=> (drift 1.0+0.20i (list 0.30+0.20i) #:@ spore)]
-              [=> (drift 1.0-0.10i (list 0.30-0.25i) #:@ spore)]]
-          [=> (drift 0.50-0.25i (list 0.30-0.25i) 'r #:@)]]
-      [=> (drift 1.5-0.10i (list 1.40-0.15i) 'r3)
-          (stick rhizoid 'ct -0.005-0.02i) ; the 3rd
-          (drift 0.5+0.50i (list 0.15) 's #:@)]]
-  [=> - (drift 0.75-0.15i (list 0.2+0.15i 0.65-0.20i) 'r1)
-      (stick rhizoid 'ct -0.015i) ; the 1st
-      (drift 0.35+0.4i (list 0.10))
-      [=> (drift 0.75+0.15i (list 0.5))
-          [=> (drift 0.50+0.15i (list 0.30+0.15i))
-              [=> (drift 0.40+0.05i (list 0.20+0.05i) #:@ spore)]
-              [=> (drift 0.40-0.10i (list 0.20-0.10i) #:@ spore)]]
-          [=> (drift 0.50-0.15i (list 0.30-0.15i))
-              [=> (drift 0.40+0.05i (list 0.20+0.05i) #:@ spore)]
-              [=> (drift 0.40-0.10i (list 0.20-0.10i) #:@ spore)]]]
-      [=> (drift 0.50-0.25i (list 0.4))
-          (drift 1.00-0.50i (list 0.20))
-          (drift 0.15+0.05i (list 0.10) 'r4)
-          (stick rhizoid 'rt -0.02i #| the 4th |#)
-          (F 0.05 't #:@)]])
+    true-dichotomous-branching))
+    
+(define the-monopodial-branching  (monopodial-branching*! (new-higher-branching-renamon #:desc "单轴分枝") #:anchor->sticker diagram-anchor->sticker))
+(define the-sympodial-branching   (sympodial-branching*! (new-higher-branching-renamon #:desc "合轴分枝") #:anchor->sticker diagram-anchor->sticker))
+(define the-dichotomous-branching (geo-track-stick (make-true-dichotomous-branching) diagram-anchor->sticker))
 
-(define the-monopodial-branching (geo-track-stick monopodial-branching diagram-anchor->sticker))
-(define the-sympodial-branching (geo-track-stick sympodial-branching diagram-anchor->sticker))
-(define the-dichotomous-branching (geo-track-stick true-dichotomous-branching diagram-anchor->sticker))
+(define banner.dia
+  (geo-hb-append #:gapsize -4.0
+                 (geo-track-stick (make-true-dichotomous-branching 42) void)
+                 (monopodial-branching*! (new-higher-branching-renamon 64))
+                 (sympodial-branching*! (new-higher-branching-renamon 50))))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 (module+ main
@@ -277,4 +288,5 @@
                  the-normal-tree
                  the-amazing-tree)
 
-  the-standard-tree/80)
+  the-standard-tree/80
+  banner.dia)
