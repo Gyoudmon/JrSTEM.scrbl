@@ -110,6 +110,7 @@
                   (sticker (geo-text "A(1.2, 0.6)" plot-preset-marker-font) +6/5+3/5i 'lc #:color black #:offset +8.0)
                   (sticker (geo-text "B" plot-preset-marker-font)  +2.0 #:color black #:offset +12i)))
 
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 (define banner.plot
   (plot-cartesian #:x-range (cons -2.0 2.0) #:y-range (cons 0.0 1.5)
                   #:x-grid-style grid-style

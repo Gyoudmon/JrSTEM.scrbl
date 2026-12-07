@@ -148,6 +148,7 @@
                                           (geo-anti-diagonal #:stroke (desc-stroke #:width 0.5 #:color color #:cap 'round)
                                                              dsize dsize))))))
 
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 (define banner.dia : Geo
   (let* ([arrow (geo-arrow 16.0 45.0)]
          [color (rgb* 'ForestGreen)]

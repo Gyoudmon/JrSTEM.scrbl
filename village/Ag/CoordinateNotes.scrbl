@@ -32,6 +32,7 @@
 @$tex:newcounter[note-latex-anchor]
 
 @include-section{coordinates/4LeafClover.scrbl}
+@include-section{coordinates/PowerExponentPipeline.scrbl}
 
 @texbook-appendix{附录}
 

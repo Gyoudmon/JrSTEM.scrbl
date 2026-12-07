@@ -143,10 +143,9 @@
 随后正常计算第@${102}个奇数即可。
 
 @tamer-figure-margin['idx-construction "构造索引数阵"]{
- @(geo-scale (geo-vl-append* #:gapsize 32.0
-                             (for/list ([n (list 3 4 5 6)])
-                               (note-snake-matrix n values mtx-construction-style)))
-             0.8)}
+ @(geo-margin-vector (geo-vl-append* #:gapsize 32.0
+                                     (for/list ([n (list 3 4 5 6)])
+                                       (note-snake-matrix n values mtx-construction-style))))}
 
 怎么样，这个思路确实比较快速了吧？
 还能跟前一天的毕达哥拉斯三角形数和正方形数联动。

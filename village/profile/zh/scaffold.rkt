@@ -105,7 +105,7 @@
                      #(null (4) (3 4) (5 3 4) (3 5 3 4) (9 3 5 3 4))))
 
 (define read-line.dia
-  (plt-flow-read #:reader read-line #:grid-width -1.0 #:grid-height -1.0
+  (plt-flow-read #:reader read-line
                  #:peek-size 20 #:output-desc (edu-assignment-desc 'line)
                  (open-input-bytes #"7 6 4 2 1\n1 2 7 8 9\n9 7 6 2 1\n1 3 2 4 5\n8 6 4 4 1\n1 3 6 7 9" 'rptin) 6))
 

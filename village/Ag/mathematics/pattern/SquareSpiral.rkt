@@ -174,7 +174,6 @@
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 (define darkcyan-style (make-plot-mark-style #:pin-length 0.0 #:gap-length (&% 200) #:gap-angle pi/2 #:color 'Plum))
-(define mathfont (desc-font #:family 'math))
 
 (define snake-desc : Plot-Mark->Description
   (lambda [pt datum font color transform]
@@ -213,6 +212,7 @@
                   (for/list : (Listof Geo) ([n (list 3 4 5 6)])
                     ((inst note-snake-matrix Integer) n values mtx-construction-style))))
 
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 (define banner.plot : Geo
   (plot-integer-line #:range (cons 0 6)
                      #:style (make-plot-axis-style #:tip (make-plot-axis-tip-style #:positive-margin (&% 16) #:negative-margin (&% 0.618)))

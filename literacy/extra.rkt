@@ -28,6 +28,10 @@
   (lambda [g [max-width 800] [max-height 0]]
     (geo-dsfit g max-width max-height)))
 
+(define geo-margin-vector
+  (lambda [g [max-width 216] [max-height 0]]
+    (geo-dsfit g max-width max-height)))
+
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 (define idea
   (lambda argv
